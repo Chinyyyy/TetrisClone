@@ -1,0 +1,58 @@
+@page "/play"
+@inject IJSRuntime JS
+@inject UserSession Session
+
+<PageTitle>Play</PageTitle>
+
+<section class="play-layout">
+    <div class="play-header">
+        <div>
+            <span class="panel-badge">Playground</span>
+            
+        </div>
+
+        <div class="play-actions">
+            <button class="menu-button" @onclick="JoinGame" disabled="@(!Session.IsAuthenticated)">Entrar al lobby</button>
+            @if (!Session.IsAuthenticated)
+            {
+                <a class="menu-button ghost" href="/login">Login para multiplayer</a>
+            }
+        </div>
+    </div>
+
+    <div class="play-stage-card">
+        <div class="play-stage-meta">
+            <span>Jugador</span>
+            <strong>@(Session.CurrentUser?.Username ?? "Guest")</strong>
+        </div>
+
+        <div class="play-canvas-frame">
+            <canvas id="game" width="300" height="600"></canvas>
+        </div>
+    </div>
+</section>
+
+@code {
+    private bool _initialized;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && !_initialized)
+        {
+            await JS.InvokeVoidAsync("setTetrisPlayerName", Session.CurrentUser?.Username ?? "Guest");
+            await JS.InvokeVoidAsync("initGame");
+            _initialized = true;
+        }
+    }
+
+    private async Task JoinGame()
+    {
+        if (!Session.IsAuthenticated)
+        {
+            return;
+        }
+
+        await JS.InvokeVoidAsync("setTetrisPlayerName", Session.CurrentUser?.Username ?? "Guest");
+        await JS.InvokeVoidAsync("joinLobby", "main-lobby");
+    }
+}

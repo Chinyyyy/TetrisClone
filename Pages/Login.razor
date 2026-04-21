@@ -1,0 +1,75 @@
+@page "/login"
+@inject AuthService AuthService
+@inject UserSession Session
+@inject NavigationManager Navigation
+
+<PageTitle>Login</PageTitle>
+
+<section class="auth-shell">
+    <div class="auth-card">
+        <span class="panel-badge">Login</span>
+        <h1>Entra a tu cuenta</h1>
+        <p class="auth-intro">Usa tu correo y contraseña para jugar con un nombre persistente dentro del sistema.</p>
+
+        @if (!AuthService.IsCloudDatabaseConfigured())
+        {
+            <div class="status-message warning">
+                Falta configurar `ConnectionStrings:Postgres` en la nube. El formulario ya existe, pero necesitas poner tu cadena real para guardar usuarios.
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(_message))
+        {
+            <div class="status-message @(_success ? "success" : "error")">@_message</div>
+        }
+
+        <EditForm Model="_model" OnValidSubmit="SubmitAsync" class="auth-form">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <label>
+                <span>Correo</span>
+                <InputText @bind-Value="_model.Email" type="email" class="auth-input" />
+            </label>
+
+            <label>
+                <span>Contraseña</span>
+                <InputText @bind-Value="_model.Password" type="password" class="auth-input" />
+            </label>
+
+            <button class="menu-button" type="submit" >@(_busy ? "Entrando..." : "Entrar")</button>
+        </EditForm>
+
+        <p class="auth-switch">¿Aun no tienes cuenta? <a href="/register">Registrate aqui</a>.</p>
+    </div>
+</section>
+
+@code {
+    private readonly LoginRequest _model = new();
+    private string? _message;
+    private bool _success;
+    private bool _busy;
+
+    private async Task SubmitAsync()
+    {
+        _busy = true;
+        _message = null;
+
+        try
+        {
+            var result = await AuthService.LoginAsync(_model);
+            _success = result.Success;
+            _message = result.Message;
+
+            if (result.Success && result.User is not null)
+            {
+                Session.SignIn(result.User);
+                Navigation.NavigateTo("/play");
+            }
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+}

@@ -1,0 +1,57 @@
+﻿@page "/"
+@inject UserSession Session
+
+<PageTitle>Tetris Clone</PageTitle>
+
+<section class="hero-panel">
+    <div class="hero-copy">
+        <span class="panel-badge">Nuevo lobby + cuenta de usuario</span>
+        <h1>Tetris Clone</h1>
+        
+
+        <div class="hero-actions">
+            <a class="menu-button" href="/play">Jugar ahora</a>
+            @if (!Session.IsAuthenticated)
+            {
+                <a class="menu-button ghost" href="/register">Crear cuenta</a>
+            }
+            else
+            {
+                <a class="menu-button ghost" href="/profile">Ver perfil</a>
+            }
+        </div>
+    </div>
+
+    <div class="hero-preview">
+        <div class="preview-card">
+            <div class="preview-stat">
+                <strong>@(Session.IsAuthenticated ? Session.CurrentUser?.Username : "Guest")</strong>
+                <span>Jugador activo</span>
+            </div>
+            <div class="preview-grid">
+                <div></div><div class="filled cyan"></div><div></div><div></div>
+                <div class="filled orange"></div><div class="filled orange"></div><div></div><div></div>
+                <div></div><div class="filled yellow"></div><div class="filled yellow"></div><div></div>
+                <div class="filled teal"></div><div class="filled teal"></div><div></div><div></div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<section class="info-grid">
+    <article class="info-card">
+        <h2>Menu principal</h2>
+        <p>Accesos claros a juego, login, registro y perfil sin depender de la plantilla base de Blazor.</p>
+    </article>
+
+    <article class="info-card">
+        <h2>Login con hash</h2>
+        <p>Las contraseñas se almacenan con BCrypt antes de persistirse, en lugar de guardarse en texto plano.</p>
+    </article>
+
+    <article class="info-card">
+        <h2>Base de datos en nube</h2>
+        <p>La capa de datos usa PostgreSQL, asi que puedes apuntarla a Supabase, Neon, Railway o cualquier Postgres administrado.</p>
+    </article>
+</section>

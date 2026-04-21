@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TetrisClone", "TetrisClone.csproj", "{AFCE97C0-1185-1918-8425-4843B03C8550}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AFCE97C0-1185-1918-8425-4843B03C8550}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AFCE97C0-1185-1918-8425-4843B03C8550}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AFCE97C0-1185-1918-8425-4843B03C8550}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AFCE97C0-1185-1918-8425-4843B03C8550}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B9E0D7AF-0A7C-4619-9BC0-15676FC7F50E}
+	EndGlobalSection
+EndGlobal

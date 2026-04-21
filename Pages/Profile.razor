@@ -1,0 +1,36 @@
+@page "/profile"
+@inject UserSession Session
+@inject AuthService AuthService
+
+<PageTitle>Profile</PageTitle>
+
+<section class="profile-grid">
+    <article class="profile-card primary">
+        <span class="panel-badge">Perfil</span>
+        <h1>@(Session.CurrentUser?.Username ?? "Invitado")</h1>
+        <p>
+            @(Session.CurrentUser?.Email ?? "Todavia no has iniciado sesion. Usa login o registro para asociar un jugador a tu cuenta.")
+        </p>
+    </article>
+
+    <article class="profile-card">
+        <h2>Estado de la base</h2>
+        <p>@(AuthService.IsCloudDatabaseConfigured() ? "Conexion configurada para PostgreSQL en nube." : "Falta definir la cadena de conexion de PostgreSQL.")</p>
+    </article>
+
+    <article class="profile-card">
+        <h2>Cuenta actual</h2>
+        @if (Session.IsAuthenticated && Session.CurrentUser is not null)
+        {
+            <ul class="profile-list">
+                <li>Usuario: @Session.CurrentUser.Username</li>
+                <li>Correo: @Session.CurrentUser.Email</li>
+                <li>Creado: @Session.CurrentUser.CreatedAtUtc.ToLocalTime().ToString("g")</li>
+            </ul>
+        }
+        else
+        {
+            <p>Inicia sesion para ver tu informacion y usar tu nombre dentro del juego.</p>
+        }
+    </article>
+</section>

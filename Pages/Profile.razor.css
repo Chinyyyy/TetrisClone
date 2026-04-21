@@ -1,0 +1,39 @@
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1rem;
+}
+
+.profile-card {
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.045);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
+    padding: 1.4rem;
+}
+
+.profile-card.primary {
+    grid-column: 1 / -1;
+}
+
+.profile-card h1,
+.profile-card h2 {
+    color: #f8fbff;
+}
+
+.profile-card p,
+.profile-list {
+    color: rgba(225, 233, 241, 0.8);
+}
+
+.profile-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    line-height: 1.8;
+}
+
+@media (max-width: 880px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}

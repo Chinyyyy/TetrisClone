@@ -1,0 +1,246 @@
+:root {
+    --bg: #08121f;
+    --text: #f8fbff;
+    --text-soft: rgba(225, 233, 241, 0.8);
+    --line: rgba(255, 255, 255, 0.08);
+    --accent: #ff9657;
+    --accent-2: #ffd369;
+    --font-display: "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+html, body {
+    font-family: var(--font-display);
+    background: var(--bg);
+    color: var(--text);
+}
+
+body {
+    margin: 0;
+}
+
+h1:focus {
+    outline: none;
+}
+
+a {
+    color: #ffe1ba;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.menu-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    border: none;
+    border-radius: 999px;
+    padding: 0.95rem 1.25rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #08121f;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    box-shadow: 0 12px 30px rgba(255, 150, 87, 0.24);
+}
+
+.menu-button:hover {
+    transform: translateY(-1px);
+}
+
+.menu-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.menu-button.ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.auth-shell {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 0 1rem;
+}
+
+.auth-card {
+    width: min(100%, 560px);
+    padding: 1.75rem;
+    border-radius: 30px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.045);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
+}
+
+.auth-card h1 {
+    margin: 0.8rem 0 0.4rem;
+    color: var(--text);
+}
+
+.auth-intro,
+.auth-switch {
+    color: var(--text-soft);
+}
+
+.auth-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.auth-form label {
+    display: grid;
+    gap: 0.45rem;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.auth-input {
+    width: 100%;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(4, 10, 20, 0.65);
+    color: var(--text);
+    padding: 0.95rem 1rem;
+}
+
+.auth-input:focus {
+    outline: none;
+    border-color: rgba(255, 211, 105, 0.55);
+    box-shadow: 0 0 0 0.18rem rgba(255, 211, 105, 0.14);
+}
+
+.status-message {
+    margin-top: 1rem;
+    padding: 0.95rem 1rem;
+    border-radius: 18px;
+    font-weight: 600;
+}
+
+.status-message.warning {
+    background: rgba(255, 211, 105, 0.12);
+    border: 1px solid rgba(255, 211, 105, 0.22);
+    color: #ffe6a6;
+}
+
+.status-message.error {
+    background: rgba(255, 107, 107, 0.12);
+    border: 1px solid rgba(255, 107, 107, 0.22);
+    color: #ffd5d5;
+}
+
+.status-message.success {
+    background: rgba(0, 197, 183, 0.12);
+    border: 1px solid rgba(0, 197, 183, 0.22);
+    color: #b8fff8;
+}
+
+.valid.modified:not([type=checkbox]) {
+    outline: 1px solid #26b050;
+}
+
+.invalid {
+    outline: 1px solid #ffb4b4;
+}
+
+.validation-message {
+    color: #ffb4b4;
+}
+
+#blazor-error-ui {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}
+
+.blazor-error-boundary {
+    background: #b32121;
+    padding: 1rem 1rem 1rem 3.7rem;
+    color: white;
+}
+
+.blazor-error-boundary::after {
+    content: "An error has occurred.";
+}
+
+.loading-progress {
+    position: absolute;
+    display: block;
+    width: 8rem;
+    height: 8rem;
+    inset: 20vh 0 auto 0;
+    margin: 0 auto;
+}
+
+.loading-progress circle {
+    fill: none;
+    stroke: #e0e0e0;
+    stroke-width: 0.6rem;
+    transform-origin: 50% 50%;
+    transform: rotate(-90deg);
+}
+
+.loading-progress circle:last-child {
+    stroke: #1b6ec2;
+    stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
+    transition: stroke-dasharray 0.05s ease-in-out;
+}
+
+.loading-progress-text {
+    position: absolute;
+    text-align: center;
+    font-weight: bold;
+    inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
+}
+
+.loading-progress-text:after {
+    content: var(--blazor-load-percentage-text, "Loading");
+}
+
+code {
+    color: #ffd369;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+@media (max-width: 640px) {
+    .auth-shell {
+        padding-top: 1rem;
+    }
+
+    .auth-card {
+        padding: 1.2rem;
+    }
+}

@@ -1,0 +1,7 @@
+C:\Users\Sergio\Desktop\TetrisClone\obj\Debug\net8.0\TetrisClone.csproj.AssemblyReference.cache
+C:\Users\Sergio\Desktop\TetrisClone\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\Sergio\Desktop\TetrisClone\obj\Debug\net8.0\TetrisClone.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Sergio\Desktop\TetrisClone\obj\Debug\net8.0\TetrisClone.AssemblyInfoInputs.cache
+C:\Users\Sergio\Desktop\TetrisClone\obj\Debug\net8.0\TetrisClone.AssemblyInfo.cs
+C:\Users\Sergio\Desktop\TetrisClone\obj\Debug\net8.0\TetrisClone.csproj.CoreCompileInputs.cache
+C:\Users\Sergio\Desktop\TetrisClone\obj\Debug\net8.0\TetrisClone.MvcApplicationPartsAssemblyInfo.cache

@@ -1,0 +1,70 @@
+.play-layout {
+    display: grid;
+    gap: 1.2rem;
+}
+
+.play-header,
+.play-stage-card {
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.045);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
+}
+
+.play-header {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: end;
+}
+
+.play-header h1 {
+    margin: 0.8rem 0 0.55rem;
+    color: #f8fbff;
+}
+
+.play-header p {
+    margin: 0;
+    color: rgba(225, 233, 241, 0.8);
+    max-width: 46rem;
+}
+
+.play-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.play-stage-card {
+    padding: 1.5rem;
+}
+
+.play-stage-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    color: rgba(225, 233, 241, 0.8);
+}
+
+.play-stage-meta strong {
+    color: #f8fbff;
+    font-size: 1.15rem;
+}
+
+.play-canvas-frame {
+    border-radius: 24px;
+    padding: 1.2rem;
+    background:
+        linear-gradient(180deg, rgba(8, 18, 31, 0.86), rgba(10, 16, 24, 0.92)),
+        linear-gradient(135deg, rgba(255, 143, 92, 0.2), transparent 35%);
+    overflow: auto;
+}
+
+@media (max-width: 780px) {
+    .play-header {
+        flex-direction: column;
+        align-items: start;
+    }
+}

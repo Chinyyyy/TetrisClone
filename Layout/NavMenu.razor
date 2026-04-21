@@ -1,0 +1,80 @@
+@implements IDisposable
+@inject UserSession Session
+@inject NavigationManager Navigation
+
+<section class="menu-card">
+    <div class="brand-block">
+        <div class="brand-mark">T99</div>
+        <div>
+            <p class="eyebrow">Arcade Online</p>
+            <a class="brand-link" href="">Tetris Clone</a>
+        </div>
+    </div>
+
+    <p class="brand-copy">Menu nuevo, login integrado y base lista para guardar usuarios en PostgreSQL en la nube.</p>
+
+    <nav class="menu-links">
+        <NavLink href="" Match="NavLinkMatch.All" class="menu-link">
+            <span>Inicio</span>
+            <small>Panel principal</small>
+        </NavLink>
+        <NavLink href="play" class="menu-link">
+            <span>Jugar</span>
+            <small>Canvas y lobby online</small>
+        </NavLink>
+        <NavLink href="profile" class="menu-link">
+            <span>Perfil</span>
+            <small>Estado de sesion</small>
+        </NavLink>
+        @if (!Session.IsAuthenticated)
+        {
+            <NavLink href="login" class="menu-link accent">
+                <span>Login</span>
+                <small>Entrar a tu cuenta</small>
+            </NavLink>
+            <NavLink href="register" class="menu-link">
+                <span>Registro</span>
+                <small>Crear usuario nuevo</small>
+            </NavLink>
+        }
+    </nav>
+
+    <div class="session-panel">
+        @if (Session.IsAuthenticated && Session.CurrentUser is not null)
+        {
+            <div class="session-tag">Conectado</div>
+            <h3>@Session.CurrentUser.Username</h3>
+            <p>@Session.CurrentUser.Email</p>
+            <button class="menu-button ghost menu-button-full" @onclick="Logout">Cerrar sesion</button>
+        }
+        else
+        {
+            <div class="session-tag muted">Invitado</div>
+            <h3>Listo para entrar</h3>
+            <p>Registra una cuenta para jugar con un nombre persistente y guardar usuarios en la base de datos.</p>
+        }
+    </div>
+</section>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Session.Changed += HandleSessionChanged;
+    }
+
+    private void Logout()
+    {
+        Session.SignOut();
+        Navigation.NavigateTo("/");
+    }
+
+    private void HandleSessionChanged()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        Session.Changed -= HandleSessionChanged;
+    }
+}

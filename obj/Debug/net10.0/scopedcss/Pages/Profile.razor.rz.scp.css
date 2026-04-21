@@ -1,0 +1,39 @@
+.profile-grid[b-9vg3vp2lgx] {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1rem;
+}
+
+.profile-card[b-9vg3vp2lgx] {
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.045);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.18);
+    padding: 1.4rem;
+}
+
+.profile-card.primary[b-9vg3vp2lgx] {
+    grid-column: 1 / -1;
+}
+
+.profile-card h1[b-9vg3vp2lgx],
+.profile-card h2[b-9vg3vp2lgx] {
+    color: #f8fbff;
+}
+
+.profile-card p[b-9vg3vp2lgx],
+.profile-list[b-9vg3vp2lgx] {
+    color: rgba(225, 233, 241, 0.8);
+}
+
+.profile-list[b-9vg3vp2lgx] {
+    margin: 0;
+    padding-left: 1.15rem;
+    line-height: 1.8;
+}
+
+@media (max-width: 880px) {
+    .profile-grid[b-9vg3vp2lgx] {
+        grid-template-columns: 1fr;
+    }
+}

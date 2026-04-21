@@ -1,0 +1,80 @@
+@page "/register"
+@inject AuthService AuthService
+@inject UserSession Session
+@inject NavigationManager Navigation
+
+<PageTitle>Register</PageTitle>
+
+<section class="auth-shell">
+    <div class="auth-card">
+        <span class="panel-badge">Registro</span>
+        <h1>Crea tu usuario</h1>
+        
+
+        @if (!AuthService.IsCloudDatabaseConfigured())
+        {
+            <div class="status-message warning">
+                Configura primero `ConnectionStrings:Postgres` con tu base en la nube. Cuando pongas la cadena real, este registro empezara a persistir usuarios.
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(_message))
+        {
+            <div class="status-message @(_success ? "success" : "error")">@_message</div>
+        }
+
+        <EditForm Model="_model" OnValidSubmit="SubmitAsync" class="auth-form">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <label>
+                <span>Usuario</span>
+                <InputText @bind-Value="_model.Username" class="auth-input" />
+            </label>
+
+            <label>
+                <span>Correo</span>
+                <InputText @bind-Value="_model.Email" type="email" class="auth-input" />
+            </label>
+
+            <label>
+                <span>Contraseña</span>
+                <InputText @bind-Value="_model.Password" type="password" class="auth-input" />
+            </label>
+
+            <button class="menu-button" type="submit" >@(_busy ? "Creando..." : "Crear cuenta")</button>
+        </EditForm>
+
+        <p class="auth-switch">¿Ya tienes cuenta? <a href="/login">Inicia sesion</a>.</p>
+    </div>
+</section>
+
+@code {
+    private readonly RegisterRequest _model = new();
+    private string? _message;
+    private bool _success;
+    private bool _busy;
+
+    private async Task SubmitAsync()
+    {
+        _busy = true;
+        _message = null;
+
+        try
+        {
+            var result = await AuthService.RegisterAsync(_model);
+            _success = result.Success;
+            _message = result.Message;
+
+            if (result.Success && result.User is not null)
+            {
+                Session.SignIn(result.User);
+                Navigation.NavigateTo("/play");
+            }
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+}
